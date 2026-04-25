@@ -1,0 +1,20 @@
+body {
+    justify-content: center;
+
+    display: grid;
+    grid-template-columns: minmax(15rem, 20%) minmax(45rem, 50%) minmax(15rem, 20%);
+    grid-template-rows: minmax(10rem, 20%) minmax(30rem, 50%) minmax(10rem, 20%);
+}
+
+.game-area {
+    grid-column: 2/3;
+    grid-row: 2/3;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(10rem, 1fr));
+    grid-template-rows: repeat(3, minmax(8rem, 1fr));
+}
+
+.block {
+    border: 2px solid black;
+}
