@@ -1,5 +1,20 @@
 const gameBoard = ["", "", "", "", "", "", "", "", ""];
 let gameOver = false;
+let resultMessage = "";
+const players = {
+    X: "",
+    O: ""
+};
+
+document.getElementById("start").addEventListener("click", () => {
+        players.X = document.getElementById("player1").value || "Player X";
+        players.O = document.getElementById("player2").value || "Player O";
+
+        document.getElementById("player1").value = "";
+        document.getElementById("player2").value = "";
+
+        render();
+});
 
 function makeMove(index, player) {
     if (gameBoard[index] !== "") return false;
@@ -23,22 +38,43 @@ function playTurn(index) {
     const winner = checkWinner();
 
     if (winner) {
-        console.log(winner + " venceu!");
+        resultMessage = players[winner] + " won!!";
         gameOver = true;
+        render();
         return;
     }
 
-    else if (!gameBoard.includes("")) {
-        console.log("Empate!")
+    if (!gameBoard.includes("")) {
+        resultMessage = "Draw!";
         gameOver = true;
+        render();
         return;
     }
 
     switchPlayer();
-    console.log(gameBoard);
+    render();
 };
 
-//Apagar as divs "block" e fazer dentro do playTurn para pegar o array e para cada elemento (foreach) criar uma div com a classe "block" (vai atualizar sempre que a função correr e vai colocar 9 divs com o conteúdo do array)
+function render() {
+    const gameArea = document.getElementById("game-area");
+    const displayScreen = document.getElementById("display-screen");
+
+    gameArea.innerHTML = "";
+    displayScreen.textContent = resultMessage;
+
+    gameBoard.forEach((blockSpace, index) => {
+        const div = document.createElement("div");
+        div.classList.add("block");
+
+        div.textContent = blockSpace;
+
+        div.addEventListener("click", () => {
+            playTurn(index);
+        });
+
+        gameArea.appendChild(div);
+    });
+}
 
 function checkWinner() {
     if (gameBoard[0] === gameBoard[1] &&
@@ -101,10 +137,19 @@ function checkWinner() {
 
 };
 
-playTurn(0); // X
-playTurn(3); // O
-playTurn(1); // X
-playTurn(4); // O
-playTurn(2); // X ganha
+function restart() {
+    gameBoard.fill("");
+    gameOver = false;
+    currentPlayer = "X";
+    resultMessage = "";
+    render();
+}
 
-checkWinner();
+const restartButton = document.getElementById("restart-button");
+
+restartButton.addEventListener("click", () =>{
+    restart();
+});
+
+
+render()
